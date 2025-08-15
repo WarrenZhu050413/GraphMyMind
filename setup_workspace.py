@@ -150,13 +150,13 @@ def create_knowledge_files(workspace_path, topic=None):
 
 def setup_workspace(directory_name, topic=None):
     """Set up a complete learning workspace."""
-    print(f"Setting up pedagogy workspace: {directory_name}")
+    print(f"Setting up pedagogy workspace: workspaces/{directory_name}")
     if topic:
         print(f"Learning topic: {topic}")
     
-    # Create main directory
-    workspace_path = Path(directory_name)
-    workspace_path.mkdir(exist_ok=True)
+    # Create main directory inside workspaces folder
+    workspace_path = Path('workspaces') / directory_name
+    workspace_path.mkdir(parents=True, exist_ok=True)
     
     created_files = []
     
@@ -307,13 +307,13 @@ def main():
                         print(f"    {result.stderr}")
                     print("  📊 Check http://localhost:3001 for partial results")
                     print("  You can re-run research manually:")
-                    print(f"    cd {args.directory}")
+                    print(f"    cd workspaces/{args.directory}")
                     print(f"    claude -p '/study::init {args.topic}'")
                     
             except Exception as e:
                 print(f"  ⚠️ Could not start research: {e}")
                 print("  You can manually start research:")
-                print(f"    cd {args.directory}")
+                print(f"    cd workspaces/{args.directory}")
                 print(f"    claude -p '/study::init {args.topic}'")
                 print(f"  Expected duration: 20-30 minutes for comprehensive research")
         
@@ -324,7 +324,7 @@ def main():
         
         if not args.topic:
             print(f"\nTo start learning:")
-            print(f"  cd {args.directory}")
+            print(f"  cd workspaces/{args.directory}")
             print(f"  claude -p '/study::init your-topic-here'")
         
         print(f"\nTo monitor progress:")
